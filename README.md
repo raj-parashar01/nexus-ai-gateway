@@ -9,3 +9,7 @@ Unified AI API gateway built with async Python **FastAPI**, **PostgreSQL**, **Re
 ## Local Setup
 1. **Backend**: `cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload`
 2. **Frontend**: `cd frontend && npm install && npm run dev`
+
+## Live Deployment
+- **Developer Console (Frontend):** https://TERA-VERCEL-LINK.vercel.app
+- **API Gateway & Swagger Docs (Backend):** https://TERA-RENDER-LINK.onrender.com/docs
