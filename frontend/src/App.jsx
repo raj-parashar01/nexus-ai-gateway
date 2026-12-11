@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './App.css';
 import AuthPage from './pages/AuthPage';
 import Navbar from './components/Navbar';
 import Dashboard from './pages/Dashboard';
@@ -19,13 +20,29 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100">
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} onLogout={handleLogout} />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {activeTab === 'overview' && <Dashboard />}
-        {activeTab === 'keys' && <ApiKeys />}
-        {activeTab === 'playground' && <Playground />}
-      </main>
+    <div className="app-shell">
+      <div className="app-layout">
+        <Navbar activeTab={activeTab} setActiveTab={setActiveTab} onLogout={handleLogout} />
+        <div className="app-main">
+          <header className="topbar">
+            <div>
+              <p className="eyebrow">Workspace / {activeTab === 'overview' ? 'Overview' : activeTab === 'keys' ? 'API keys' : 'Playground'}</p>
+              <h1 className="mt-1 text-lg font-semibold tracking-tight text-white">
+                {activeTab === 'overview' ? 'Gateway overview' : activeTab === 'keys' ? 'API key management' : 'Gateway playground'}
+              </h1>
+            </div>
+            <div className="flex items-center gap-2 rounded-full border border-emerald-500/15 bg-emerald-500/[0.07] px-3 py-1.5 text-xs font-medium text-emerald-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+              Gateway online
+            </div>
+          </header>
+          <main className="page-content">
+            {activeTab === 'overview' && <Dashboard />}
+            {activeTab === 'keys' && <ApiKeys />}
+            {activeTab === 'playground' && <Playground />}
+          </main>
+        </div>
+      </div>
     </div>
   );
 }
